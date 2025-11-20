@@ -1,0 +1,419 @@
+/* =========================
+   RESET
+========================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+/* =========================
+   BASE + BACKGROUND
+========================= */
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    color: #0f172a;
+
+    /* animated gradient background */
+    background: linear-gradient(
+        120deg,
+        #1d4ed8,
+        #a855f7,
+        #f97316,
+        #0f172a
+    );
+    background-size: 300% 300%;
+    animation: bgShift 20s ease-in-out infinite;
+}
+
+body.dark-theme {
+    color: #e5e7eb;
+}
+
+/* =========================
+   HEADER / NAV
+========================= */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(16px);
+    background: linear-gradient(
+        90deg,
+        rgba(15, 23, 42, 0.95),
+        rgba(30, 64, 175, 0.85)
+    );
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.8);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    padding: 0.75rem 1.75rem;
+    align-items: center;
+}
+
+nav a {
+    color: #e5e7eb;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.35);
+    transition:
+        transform 0.16s ease,
+        box-shadow 0.16s ease,
+        background 0.16s ease;
+}
+
+nav a:hover {
+    transform: translateY(-1px);
+    background: rgba(248, 250, 252, 0.12);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.9);
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+main {
+    flex: 1;
+    max-width: 960px;
+    margin: 2.5rem auto 2rem;
+    padding: 0 1.25rem;
+    animation: slideIn 0.7s ease-out;
+}
+
+h1 {
+    text-align: center;
+    color: #f9fafb;
+    text-shadow: 0 10px 25px rgba(15, 23, 42, 0.9);
+    font-size: 2.1rem;
+    margin-bottom: 1.4rem;
+}
+
+/* glassmorphism card */
+.card,
+.result-container,
+.theme-switcher {
+    position: relative;
+    border-radius: 24px;
+    padding: 1.7rem 1.9rem;
+    margin-bottom: 1.6rem;
+    background: linear-gradient(
+        135deg,
+        rgba(248, 250, 252, 0.95),
+        rgba(226, 232, 240, 0.9)
+    );
+    box-shadow:
+        20px 20px 45px rgba(15, 23, 42, 0.65),
+        -12px -12px 30px rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(18px);
+    overflow: hidden;
+}
+
+/* animated border glow */
+.card::before,
+.result-container::before,
+.theme-switcher::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: conic-gradient(
+        from 180deg,
+        rgba(59, 130, 246, 0.8),
+        rgba(236, 72, 153, 0.8),
+        rgba(249, 115, 22, 0.8),
+        rgba(59, 130, 246, 0.8)
+    );
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.25s ease;
+    animation: spin 18s linear infinite;
+}
+
+.card:hover::before,
+.result-container:hover::before,
+.theme-switcher:hover::before {
+    opacity: 0.8;
+}
+
+body.dark-theme .card,
+body.dark-theme .result-container,
+body.dark-theme .theme-switcher {
+    background: linear-gradient(
+        135deg,
+        rgba(15, 23, 42, 0.95),
+        rgba(30, 64, 175, 0.75)
+    );
+}
+
+/* =========================
+   FORM
+========================= */
+form {
+    display: grid;
+    gap: 1.1rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: minmax(0, 145px) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.form-row label,
+fieldset legend {
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"] {
+    padding: 0.65rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.85);
+    background: radial-gradient(circle at top left, #f9fafb, #e5e7eb);
+    box-shadow:
+        inset 5px 5px 10px rgba(148, 163, 184, 0.55),
+        inset -5px -5px 10px rgba(255, 255, 255, 0.95);
+    outline: none;
+    transition:
+        box-shadow 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.18s ease,
+        background 0.18s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus {
+    border-color: #6366f1;
+    background: #ffffff;
+    transform: translateY(-1px);
+    box-shadow:
+        0 0 0 3px rgba(129, 140, 248, 0.4),
+        inset 4px 4px 8px rgba(148, 163, 184, 0.45),
+        inset -4px -4px 8px rgba(255, 255, 255, 1);
+}
+
+/* fieldset / radios */
+fieldset {
+    border: none;
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+}
+
+fieldset label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-right: 1.5rem;
+    font-size: 0.95rem;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 999px;
+    padding: 0.65rem 1.8rem;
+    font-weight: 600;
+    font-size: 0.98rem;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #f9fafb;
+    box-shadow:
+        8px 8px 18px rgba(79, 70, 229, 0.65),
+        -4px -4px 12px rgba(248, 250, 252, 0.95);
+    transition:
+        transform 0.16s ease,
+        box-shadow 0.16s ease,
+        filter 0.16s ease;
+    animation: softPulse 3.2s ease-in-out infinite;
+}
+
+button:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow:
+        11px 11px 24px rgba(79, 70, 229, 0.8),
+        -4px -4px 13px rgba(248, 250, 252, 1);
+    filter: brightness(1.05);
+}
+
+button:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow:
+        5px 5px 12px rgba(79, 70, 229, 0.75),
+        -3px -3px 9px rgba(248, 250, 252, 0.95);
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.9rem;
+    margin-top: 0.4rem;
+}
+
+/* theme buttons */
+.theme-switcher {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.theme-switcher h2 {
+    margin-right: 0.4rem;
+    color: #0f172a;
+}
+
+body.dark-theme .theme-switcher h2 {
+    color: #e5e7eb;
+}
+
+.theme-switcher button {
+    background: linear-gradient(135deg, #10b981, #22c55e);
+    animation-delay: 0.5s;
+}
+
+/* =========================
+   EXCEL PAGE
+========================= */
+
+.hint {
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+    color: #4b5563;
+}
+
+body.dark-theme .hint {
+    color: #d1d5db;
+}
+
+.result-container h2 {
+    margin-bottom: 0.5rem;
+}
+
+.result-box {
+    margin-top: 0.5rem;
+    padding: 1.1rem;
+    min-height: 3.2rem;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #f9fafb, #e5e7eb);
+    box-shadow:
+        inset 4px 4px 10px rgba(148, 163, 184, 0.55),
+        inset -4px -4px 10px rgba(255, 255, 255, 0.95);
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    animation: subtleGlow 4s ease-in-out infinite;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    text-align: center;
+    padding: 1rem 0 1.5rem;
+    color: #f9fafb;
+    font-size: 0.9rem;
+    text-shadow: 0 8px 20px rgba(15, 23, 42, 0.95);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes bgShift {
+    0% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes softPulse {
+    0%,
+    100% {
+        box-shadow:
+            8px 8px 18px rgba(79, 70, 229, 0.6),
+            -4px -4px 12px rgba(248, 250, 252, 0.95);
+    }
+    50% {
+        box-shadow:
+            11px 11px 24px rgba(79, 70, 229, 0.85),
+            -4px -4px 13px rgba(248, 250, 252, 1);
+    }
+}
+
+@keyframes subtleGlow {
+    0%,
+    100% {
+        box-shadow:
+            inset 3px 3px 8px rgba(148, 163, 184, 0.55),
+            inset -3px -3px 8px rgba(255, 255, 255, 0.95);
+    }
+    50% {
+        box-shadow:
+            inset 5px 5px 12px rgba(148, 163, 184, 0.8),
+            inset -5px -5px 12px rgba(255, 255, 255, 1);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 720px) {
+    main {
+        margin-top: 1.8rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        align-items: flex-start;
+    }
+
+    nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+}

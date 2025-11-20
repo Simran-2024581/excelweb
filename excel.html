@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Excel – JavaScript Functions</title>
+    <!-- [[ code: the link to your external CSS file ]] -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light-theme">
+<header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="excel.html">Excel</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h1>Excel Functions</h1>
+
+    <section class="card">
+        <p class="hint">
+            Enter your numbers separated by spaces (for example:
+            <code>23 67 98 90 56</code>).
+        </p>
+
+        <div class="form-row">
+            <label for="numbers">Enter your numbers separated by spaces:</label>
+            <input type="text" id="numbers" name="numbers" placeholder="23 67 98 90 56">
+        </div>
+
+        <fieldset class="form-row">
+            <legend>Choose an Excel Function:</legend>
+            <label>
+                <input type="radio" name="excel" id="sum" checked>
+                AutoSum
+            </label>
+            <label>
+                <input type="radio" name="excel" id="avg">
+                Average
+            </label>
+            <label>
+                <input type="radio" name="excel" id="max">
+                Max
+            </label>
+            <label>
+                <input type="radio" name="excel" id="min">
+                Min
+            </label>
+        </fieldset>
+
+        <div class="form-actions">
+            <button type="button" id="calculateBtn">Calculate</button>
+        </div>
+
+        <div class="result-container">
+            <h2>Result:</h2>
+            <!-- this div is where the result will be printed -->
+            <div id="output" class="result-box">
+                Result will be printed here.
+            </div>
+        </div>
+    </section>
+
+    <section class="theme-switcher">
+        <h2>Theme</h2>
+        <button type="button" id="lightThemeBtn">Light Theme</button>
+        <button type="button" id="darkThemeBtn">Dark Theme</button>
+    </section>
+</main>
+
+<footer>
+    <p>
+        ILAC &amp; EFREI - HTML, CSS, and JavaScript Assignment -
+        <span class="student-name">Gursimranpreet kaur</span>
+    </p>
+</footer>
+
+<!-- [[ code: Just the script link to your external JavaScript file ]] -->
+<script src="js/script.js"></script>
+</body>
+</html>
